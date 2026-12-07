@@ -1,0 +1,169 @@
+{# Formulario de Diagnóstico Rápido - Partial para HTMX #}
+<form
+    id="diagnostico-form"
+    hx-post="/api/leads"
+    hx-target="#form-result"
+    hx-swap="outerHTML"
+    hx-indicator="#form-spinner"
+    class="space-y-5"
+    novalidate
+>
+    {% csrf_token %}
+
+    <!-- Nombre del Negocio -->
+    <div>
+        <label for="business_name" class="block text-sm font-medium text-gray-700 mb-1.5">
+            Nombre de tu negocio <span class="text-red-500" aria-hidden="true">*</span>
+        </label>
+        <input
+            type="text"
+            id="business_name"
+            name="business_name"
+            required
+            maxlength="100"
+            minlength="2"
+            autocomplete="organization"
+            placeholder="Ej: Tacos El Güero, Ferretería La Economía"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow"
+            aria-describedby="business_name_help"
+        >
+        <p id="business_name_help" class="mt-1 text-xs text-gray-500">Cómo aparece en tu constancia de situación fiscal</p>
+    </div>
+
+    <!-- Municipio -->
+    <div>
+        <label for="municipality" class="block text-sm font-medium text-gray-700 mb-1.5">
+            Municipio <span class="text-red-500" aria-hidden="true">*</span>
+        </label>
+        <select
+            id="municipality"
+            name="municipality"
+            required
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow bg-white"
+            aria-describedby="municipality_help"
+        >
+            <option value="">Selecciona tu municipio</option>
+            {% for value in municipalities %}
+            <option value="{{ value }}">{{ municipality_labels[value] }}</option>
+            {% endfor %}
+        </select>
+        <p id="municipality_help" class="mt-1 text-xs text-gray-500">Zona donde opera tu negocio principal</p>
+    </div>
+
+    <!-- Facturación Anual -->
+    <div>
+        <label for="revenue_bracket" class="block text-sm font-medium text-gray-700 mb-1.5">
+            Facturación anual estimada <span class="text-red-500" aria-hidden="true">*</span>
+        </label>
+        <select
+            id="revenue_bracket"
+            name="revenue_bracket"
+            required
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow bg-white"
+            aria-describedby="revenue_help"
+        >
+            <option value="">Selecciona un rango</option>
+            {% for value in revenue_brackets %}
+            <option value="{{ value }}">{{ revenue_bracket_labels[value] }}</option>
+            {% endfor %}
+        </select>
+        <p id="revenue_help" class="mt-1 text-xs text-gray-500">Aproximado, para recomendarte el plan adecuado</p>
+    </div>
+
+    <!-- Dolor Principal -->
+    <div>
+        <label for="pain_point" class="block text-sm font-medium text-gray-700 mb-1.5">
+            Tu mayor dolor actual <span class="text-red-500" aria-hidden="true">*</span>
+        </label>
+        <select
+            id="pain_point"
+            name="pain_point"
+            required
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow bg-white"
+            aria-describedby="pain_help"
+        >
+            <option value="">Selecciona tu principal reto</option>
+            {% for value in pain_points %}
+            <option value="{{ value }}">{{ pain_point_labels[value] }}</option>
+            {% endfor %}
+        </select>
+        <p id="pain_help" class="mt-1 text-xs text-gray-500">Qué te quita el sueño hoy</p>
+    </div>
+
+    <!-- WhatsApp -->
+    <div>
+        <label for="whatsapp_phone" class="block text-sm font-medium text-gray-700 mb-1.5">
+            Tu WhatsApp (10 dígitos) <span class="text-red-500" aria-hidden="true">*</span>
+        </label>
+        <input
+            type="tel"
+            id="whatsapp_phone"
+            name="whatsapp_phone"
+            required
+            maxlength="15"
+            minlength="10"
+            autocomplete="tel"
+            placeholder="Ej: 8331234567"
+            pattern="[0-9\s\-\+\(\)]{10,15}"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow"
+            aria-describedby="whatsapp_help"
+        >
+        <p id="whatsapp_help" class="mt-1 text-xs text-gray-500">LADA + número, sin 52 ni espacios. Te contactaremos por ahí.</p>
+    </div>
+
+    <!-- Hidden UTM fields (populated by JS) -->
+    <input type="hidden" name="utm_source" id="utm_source">
+    <input type="hidden" name="utm_medium" id="utm_medium">
+    <input type="hidden" name="utm_campaign" id="utm_campaign">
+    <input type="hidden" name="utm_content" id="utm_content" value="diagnostico_form">
+
+    <!-- Submit -->
+    <div class="pt-2">
+        <button
+            type="submit"
+            class="w-full sm:w-auto px-8 py-3.5 bg-primary-600 text-white font-medium rounded-lg hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+        >
+            <span>Obtener mi Diagnóstico Gratis</span>
+            <svg id="form-spinner" class="w-5 h-5 animate-spin hidden" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+        </button>
+        <p class="mt-3 text-xs text-center text-gray-500">
+            Al enviar, aceptas nuestra <a href="/privacidad" class="text-primary-600 hover:underline">Política de Privacidad</a>.
+            No hacemos spam. Te contactamos una sola vez para agendar.
+        </p>
+    </div>
+</form>
+
+<!-- Result container for HTMX swap -->
+<div id="form-result"></div>
+
+<script>
+    // Auto-populate UTM parameters from URL
+    document.addEventListener('DOMContentLoaded', function() {
+        const params = new URLSearchParams(window.location.search);
+        const utmFields = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+
+        utmFields.forEach(field => {
+            const input = document.getElementById(field);
+            if (input && params.has(field)) {
+                input.value = params.get(field);
+            }
+        });
+
+        // Form validation feedback
+        const form = document.getElementById('diagnostico-form');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const spinner = document.getElementById('form-spinner');
+
+                if (submitBtn && spinner) {
+                    submitBtn.disabled = true;
+                    spinner.classList.remove('hidden');
+                }
+            });
+        }
+    });
+</script>

@@ -1,0 +1,91 @@
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <!-- Brand -->
+        <div class="md:col-span-1">
+            <a href="/" class="flex items-center gap-2 mb-4" aria-label="AltIQ - Inicio">
+                <svg class="w-8 h-8 text-primary-600" fill="currentColor" viewBox="0 0 32 32" aria-hidden="true">
+                    <rect width="32" height="32" rx="6" fill="currentColor"/>
+                    <path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                <span class="text-xl font-bold text-gray-900">AltIQ</span>
+            </a>
+            <p class="text-sm text-gray-600 mb-4">
+                Automatizamos la administración y facturación de PyMEs en Tampico, Madero y Altamira.
+                Software a la medida y consultoría para que tu negocio crezca sin caos.
+            </p>
+            {% if wa_links.hero %}
+            <a
+                href="{{ wa_links.hero }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-lg hover:bg-green-700 transition-colors"
+                data-cta-context="hero"
+            >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.472.099-.174.05-.372-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.372-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378 9.86 9.86 0 01-1.378-5.031h-.004A9.87 9.87 0 013 12c0-5.42 4.42-9.84 9.875-9.84 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.898 6.994c0 5.42-4.42 9.875-9.875 9.875z"/>
+                </svg>
+                Hablar por WhatsApp
+            </a>
+            {% endif %}
+        </div>
+
+        <!-- Servicios -->
+        <div>
+            <h3 class="text-sm font-semibold text-gray-900 mb-4">Servicios</h3>
+            <ul class="space-y-2 text-sm text-gray-600">
+                <li><a href="#servicios" class="hover:text-primary-600 transition-colors">Facturación CFDI 4.0</a></li>
+                <li><a href="#servicios" class="hover:text-primary-600 transition-colors">Control Administrativo</a></li>
+                <li><a href="#servicios" class="hover:text-primary-600 transition-colors">Automatización con IA</a></li>
+                <li><a href="#servicios" class="hover:text-primary-600 transition-colors">Desarrollo a la Medida</a></li>
+                <li><a href="#servicios" class="hover:text-primary-600 transition-colors">Consultoría de Procesos</a></li>
+            </ul>
+        </div>
+
+        <!-- Enlaces Rápidos -->
+        <div>
+            <h3 class="text-sm font-semibold text-gray-900 mb-4">Enlaces Rápidos</h3>
+            <ul class="space-y-2 text-sm text-gray-600">
+                <li><a href="#diagnostico" class="hover:text-primary-600 transition-colors">Diagnóstico Gratuito</a></li>
+                <li><a href="#nosotros" class="hover:text-primary-600 transition-colors">Nosotros</a></li>
+                <li><a href="#contacto" class="hover:text-primary-600 transition-colors">Contacto</a></li>
+                <li><a href="/privacidad" class="hover:text-primary-600 transition-colors">Política de Privacidad</a></li>
+                <li><a href="/terminos" class="hover:text-primary-600 transition-colors">Términos de Servicio</a></li>
+            </ul>
+        </div>
+
+        <!-- Contacto -->
+        <div>
+            <h3 class="text-sm font-semibold text-gray-900 mb-4">Contacto</h3>
+            <address class="not-italic text-sm text-gray-600 space-y-2">
+                <p>Zona Conurbada Tampico–Madero–Altamira</p>
+                <p>Tamaulipas, México</p>
+                {% if wa_links.hero %}
+                <a href="{{ wa_links.hero }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-green-600 hover:text-green-700 transition-colors" data-cta-context="hero">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.472.099-.174.05-.372-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.372-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378 9.86 9.86 0 01-1.378-5.031h-.004A9.87 9.87 0 013 12c0-5.42 4.42-9.84 9.875-9.84 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.898 6.994c0 5.42-4.42 9.875-9.875 9.875z"/>
+                    </svg>
+                    WhatsApp
+                </a>
+                {% endif %}
+                <a href="mailto:hola@altiq.mx" class="inline-flex items-center gap-1 text-primary-600 hover:text-primary-700 transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                    hola@altiq.mx
+                </a>
+            </address>
+        </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="mt-12 pt-8 border-t border-gray-200">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-gray-500">
+                © {{ 2024 }} AltIQ. Todos los derechos reservados.
+            </p>
+            <div class="flex items-center gap-6 text-sm text-gray-500">
+                <span>Hecho con ❤️ para PyMEs mexicanas</span>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es-MX" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{ page_description | default('Automatización administrativa y facturación CFDI 4.0 para PyMEs en Tampico, Madero, Altamira') }}">
+    <meta name="keywords" content="{{ page_keywords | default('facturación CFDI 4.0, automatización administrativa, software a la medida, consultoría procesos, PyMEs Tampico') }}">
+    <title>{{ page_title | default('AltIQ — Automatización y Facturación para PyMEs') }}</title>
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ page_title | default('AltIQ — Automatización y Facturación para PyMEs') }}">
+    <meta property="og:description" content="{{ page_description | default('Automatización administrativa y facturación CFDI 4.0 para PyMEs en Tampico, Madero, Altamira') }}">
+    <meta property="og:image" content="{{ url_for('static', path='images/og-default.svg') }}">
+    <meta property="og:url" content="{{ request.url }}">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">{{ json_ld | tojson }}</script>
+
+    <!-- Tailwind CSS (CDN for development, replace with compiled in production) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Deep Navy / Slate Blue - Primary Brand & Headers (#0F2942)
+                        navy: {
+                            50: '#f0f4f8',
+                            100: '#d9e2ec',
+                            200: '#bcccdc',
+                            300: '#9fb3c8',
+                            400: '#829ab1',
+                            500: '#627d98',
+                            600: '#486581',
+                            700: '#334e68',
+                            800: '#243b53',
+                            900: '#102a43',
+                            950: '#0f2942',  // Primary brand color
+                        },
+                        // Emerald Green - Primary Action / WhatsApp CTAs (#10B981)
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',  // Primary action color
+                            600: '#059669',  // Hover state
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        // Warm Amber / Gold - Trust Badges & Highlights (#F59E0B)
+                        amber: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',  // Trust badge color
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                            900: '#78350f',
+                        },
+                        // Light Gray Background (#F8FAFC)
+                        surface: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'bounce-subtle': 'bounceSubtle 2s infinite',
+                        'fade-in': 'fadeIn 0.3s ease-out',
+                        'slide-up': 'slideUp 0.4s ease-out',
+                    },
+                    keyframes: {
+                        bounceSubtle: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-4px)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- HTMX -->
+    <script src="https://unpkg.com/htmx.org@1.9.12" integrity="sha384-ujb1lZYygJmzgSwoxRggbCHcjc0rB2XoQrxeTUQyRjrOnlCoYta87iKBWq3EsdM2" crossorigin="anonymous"></script>
+
+    <!-- Alpine.js for FAQ accordion -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', path='css/tailwind.css') }}">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', path='images/logo.svg') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', path='images/logo.svg') }}">
+</head>
+<body class="h-full flex flex-col bg-surface-50 text-navy-900 antialiased">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-surface-200">
+        {% block header %}
+        <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Navegación principal">
+            <div class="flex h-16 items-center justify-between">
+                <!-- Logo -->
+                <a href="/" class="flex items-center gap-2" aria-label="AltIQ - Inicio">
+                    <svg class="w-8 h-8 text-navy-950" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        <circle cx="17" cy="17" r="4" stroke-width="2"/>
+                    </svg>
+                    <span class="text-xl font-bold text-navy-950 tracking-tight">AltIQ</span>
+                    <span class="hidden sm:inline text-xs font-medium text-navy-500 uppercase tracking-wider">Ingeniería Administrativa y Software</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#servicios" class="text-sm font-medium text-navy-600 hover:text-navy-900 transition-colors">Soluciones</a>
+                    <a href="#diagnostico" class="text-sm font-medium text-navy-600 hover:text-navy-900 transition-colors">Diagnóstico</a>
+                    <a href="#nosotros" class="text-sm font-medium text-navy-600 hover:text-navy-900 transition-colors">Nosotros</a>
+                    <a href="#contacto" class="text-sm font-medium text-navy-600 hover:text-navy-900 transition-colors">Contacto</a>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="flex items-center gap-3">
+                    {% if wa_links.sticky %}
+                    <a
+                        href="{{ wa_links.sticky }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-emerald-500 text-white font-medium rounded-lg hover:bg-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-colors"
+                        data-cta-context="sticky"
+                        aria-label="Cotizar por WhatsApp"
+                    >
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.472.099-.174.05-.372-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.372-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378 9.86 9.86 0 01-1.378-5.031h-.004A9.87 9.87 0 013 12c0-5.42 4.42-9.84 9.875-9.84 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.898 6.994c0 5.42-4.42 9.875-9.875 9.875z"/>
+                        </svg>
+                        Cotizar por WhatsApp
+                    </a>
+                    {% endif %}
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button
+                    class="md:hidden p-2 rounded-lg text-navy-600 hover:bg-surface-100 transition-colors"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="mobile-menu"
+                >
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="md:hidden hidden py-4 border-t border-surface-200">
+                <div class="flex flex-col gap-4">
+                    <a href="#servicios" class="text-sm font-medium text-navy-600 hover:text-navy-900">Soluciones</a>
+                    <a href="#diagnostico" class="text-sm font-medium text-navy-600 hover:text-navy-900">Diagnóstico</a>
+                    <a href="#nosotros" class="text-sm font-medium text-navy-600 hover:text-navy-900">Nosotros</a>
+                    <a href="#contacto" class="text-sm font-medium text-navy-600 hover:text-navy-900">Contacto</a>
+                    {% if wa_links.sticky %}
+                    <a
+                        href="{{ wa_links.sticky }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center gap-2 px-4 py-3 bg-emerald-500 text-white font-medium rounded-lg hover:bg-emerald-600 transition-colors"
+                        data-cta-context="sticky"
+                    >
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.472.099-.174.05-.372-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.372-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378 9.86 9.86 0 01-1.378-5.031h-.004A9.87 9.87 0 013 12c0-5.42 4.42-9.84 9.875-9.84 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.898 6.994c0 5.42-4.42 9.875-9.875 9.875z"/>
+                        </svg>
+                        Cotizar por WhatsApp
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+        {% endblock %}
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 border-t border-navy-800" role="contentinfo">
+        {% block footer %}
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 lg:gap-12">
+                <!-- Brand -->
+                <div class="md:col-span-1 lg:col-span-2">
+                    <a href="/" class="flex items-center gap-2 mb-4" aria-label="AltIQ - Inicio">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            <circle cx="17" cy="17" r="4" stroke-width="2"/>
+                        </svg>
+                        <span class="text-xl font-bold text-white tracking-tight">AltIQ</span>
+                    </a>
+                    <p class="text-surface-300 text-sm max-w-xs mb-6">
+                        Ingeniería Administrativa y Software para PyMEs en Tampico, Madero y Altamira.
+                        Automatizamos tu facturación CFDI 4.0, control administrativo y desarrollo a la medida.
+                    </p>
+                    <div class="flex items-center gap-4">
+                        {% if wa_links.hero %}
+                        <a
+                            href="{{ wa_links.hero }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 px-4 py-2 bg-emerald-500 text-white font-medium rounded-lg hover:bg-emerald-600 transition-colors"
+                            data-cta-context="hero"
+                        >
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.472.099-.174.05-.372-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.372-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378 9.86 9.86 0 01-1.378-5.031h-.004A9.87 9.87 0 013 12c0-5.42 4.42-9.84 9.875-9.84 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.898 6.994c0 5.42-4.42 9.875-9.875 9.875z"/>
+                            </svg>
+                            Cotizar por WhatsApp
+                        </a>
+                        {% endif %}
+                        <a href="mailto:hola@altiq.mx" class="text-surface-300 hover:text-white transition-colors text-sm font-medium">hola@altiq.mx</a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <nav aria-label="Enlaces rápidos">
+                    <h3 class="text-white font-semibold mb-4">Enlaces rápidos</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#servicios" class="text-surface-300 hover:text-white transition-colors text-sm">Soluciones</a></li>
+                        <li><a href="#diagnostico" class="text-surface-300 hover:text-white transition-colors text-sm">Diagnóstico gratis</a></li>
+                        <li><a href="#nosotros" class="text-surface-300 hover:text-white transition-colors text-sm">Nosotros</a></li>
+                        <li><a href="#contacto" class="text-surface-300 hover:text-white transition-colors text-sm">Contacto</a></li>
+                    </ul>
+                </nav>
+
+                <!-- Legal -->
+                <nav aria-label="Información legal">
+                    <h3 class="text-white font-semibold mb-4">Legal</h3>
+                    <ul class="space-y-3">
+                        <li><a href="/privacidad" class="text-surface-300 hover:text-white transition-colors text-sm">Política de Privacidad</a></li>
+                        <li><a href="/terminos" class="text-surface-300 hover:text-white transition-colors text-sm">Términos y Condiciones</a></li>
+                        <li><a href="/aviso-legal" class="text-surface-300 hover:text-white transition-colors text-sm">Aviso Legal</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="mt-12 pt-8 border-t border-navy-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-surface-500 text-sm">
+                    © {{ 2024 }} AltIQ. Todos los derechos reservados.
+                </p>
+                <p class="text-surface-500 text-sm">
+                    Hecho con ❤️ en Tampico para negocios de la zona sur de Tamaulipas.
+                </p>
+            </div>
+        </div>
+        {% endblock %}
+    </footer>
+
+    <!-- Floating WhatsApp CTA -->
+    {% if wa_links.floating or wa_links.sticky %}
+    <a
+        href="{{ wa_links.floating or wa_links.sticky }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="fixed bottom-6 right-6 z-40 flex items-center justify-center w-14 h-14 bg-emerald-500 text-white rounded-full shadow-lg hover:bg-emerald-600 hover:scale-105 transition-all duration-200 animate-bounce-subtle focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+        data-cta-context="floating"
+        aria-label="Hablar por WhatsApp"
+    >
+        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.472.099-.174.05-.372-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.372-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378 9.86 9.86 0 01-1.378-5.031h-.004A9.87 9.87 0 013 12c0-5.42 4.42-9.84 9.875-9.84 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.898 6.994c0 5.42-4.42 9.875-9.875 9.875z"/>
+        </svg>
+    </a>
+    {% endif %}
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', path='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+
+    <!-- Mobile Menu Toggle Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuBtn = document.querySelector('[aria-controls="mobile-menu"]');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (menuBtn && mobileMenu) {
+                menuBtn.addEventListener('click', function() {
+                    const isOpen = mobileMenu.classList.toggle('hidden');
+                    menuBtn.setAttribute('aria-expanded', !isOpen);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative overflow-hidden bg-gradient-to-b from-primary-50 via-white to-white py-16 sm:py-24 lg:py-32" aria-labelledby="hero-title">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-100 text-primary-700 text-sm font-medium mb-6">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-primary-500"></span>
+                </span>
+                Nuevo: Automatización con IA para cobros y cortes diarios
+            </span>
+
+            <h1 id="hero-title" class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 tracking-tight mb-6">
+                Automatiza tu administración y facturación
+                <br class="hidden sm:block">
+                <span class="text-primary-600">sin contratar contadores extra</span>
+            </h1>
+
+            <p class="text-lg sm:text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+                Diagnóstico gratis en 2 min. Facturación CFDI 4.0, control de inventarios y recordatorios de cobro por WhatsApp.
+                Para PyMEs en Tampico, Madero y Altamira.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+                {% if wa_links.hero %}
+                <a
+                    href="{{ wa_links.hero }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary-600 text-white font-semibold text-lg rounded-xl hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-all duration-200 shadow-lg hover:shadow-xl"
+                    data-cta-context="hero"
+                >
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.472.099-.174.05-.372-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.372-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378 9.86 9.86 0 01-1.378-5.031h-.004A9.87 9.87 0 013 12c0-5.42 4.42-9.84 9.875-9.84 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.898 6.994c0 5.42-4.42 9.875-9.875 9.875z"/>
+                    </svg>
+                    Quiero mi Diagnóstico Gratis
+                </a>
+                {% endif %}
+                <a href="#diagnostico" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-gray-300 text-gray-700 font-semibold text-lg rounded-xl hover:border-primary-500 hover:text-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-all duration-200">
+                    Ver cómo funciona
+                </a>
+            </div>
+
+            <!-- Trust Indicators -->
+            <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-gray-500">
+                <span class="flex items-center gap-1">
+                    <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                    CFDI 4.0 certificado SAT
+                </span>
+                <span class="flex items-center gap-1">
+                    <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                    Datos en la nube seguros
+                </span>
+                <span class="flex items-center gap-1">
+                    <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                    Soporte local en la zona
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Decorative Elements -->
+    <div class="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-primary-100 rounded-full blur-3xl opacity-50"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-72 h-72 bg-accent-100 rounded-full blur-3xl opacity-50"></div>
+    </div>
+</section>
+
+<!-- Servicios Section -->
+<section id="servicios" class="py-16 sm:py-24 lg:py-32 bg-white" aria-labelledby="servicios-title">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <h2 id="servicios-title" class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+                Soluciones para cada etapa de tu negocio
+            </h2>
+            <p class="text-lg text-gray-600">
+                Tres paquetes SaaS de administración + desarrollo a la medida y consultoría.
+                Eliges lo que necesitas, escalas cuando creces.
+            </p>
+        </div>
+
+        <!-- SaaS Packages -->
+        <div class="mb-16">
+            <h3 class="text-2xl font-semibold text-gray-900 text-center mb-10">SaaS de Administración</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {% for package in saas_packages %}
+                <article class="group relative bg-white border border-gray-200 rounded-2xl p-6 hover:border-primary-300 hover:shadow-lg transition-all duration-300">
+                    {% if package.tier == 'profesional' %}
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-primary-600 text-white text-xs font-medium rounded-full">Más Popular</div>
+                    {% endif %}
+
+                    <div class="mb-4">
+                        <h4 class="text-xl font-bold text-gray-900 mb-1">{{ package.name }}</h4>
+                        <p class="text-gray-600 text-sm">{{ package.short_description }}</p>
+                    </div>
+
+                    {% if package.monthly_price_mxn %}
+                    <div class="mb-4">
+                        <span class="text-3xl font-bold text-gray-900">${{ "{:,.0f}".format(package.monthly_price_mxn) }}</span>
+                        <span class="text-gray-500 font-medium">/mes</span>
+                        {% if package.setup_fee_mxn and package.setup_fee_mxn > 0 %}
+                        <p class="text-xs text-gray-400 mt-1">+ ${{ "{:,.0f}".format(package.setup_fee_mxn) }} setup único</p>
+                        {% endif %}
+                    </div>
+                    {% else %}
+                    <div class="mb-4 text-gray-500">Contáctanos para precio</div>
+                    {% endif %}
+
+                    <ul class="space-y-3 mb-6">
+                        {% for feature in package.features %}
+                        <li class="flex items-start gap-2 text-sm text-gray-600">
+                            <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                            {{ feature }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+
+                    {% if wa_links.get(package.cta_context) %}
+                    <a
+                        href="{{ wa_links[package.cta_context] }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-primary-600 text-white font-medium rounded-lg hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-colors group-hover:bg-primary-700"
+                        data-cta-context="{{ package.cta_context }}"
+                    >
+                        {{ package.cta_label or 'Hablar por WhatsApp' }}
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.472.099-.174.05-.372-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.372-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378 9.86 9.86 0 01-1.378-5.031h-.004A9.87 9.87 0 013 12c0-5.42 4.42-9.84 9.875-9.84 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.898 6.994c0 5.42-4.42 9.875-9.875 9.875z"/>
+                        </svg>
+                    </a>
+                    {% endif %}
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Consulting Packages -->
+        <div>
+            <h3 class="text-2xl font-semibold text-gray-900 text-center mb-10">Desarrollo a la Medida & Consultoría</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                {% for package in consulting_packages %}
+                <article class="group relative bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:border-accent-300 hover:shadow-lg transition-all duration-300">
+                    <div class="mb-4">
+                        <h4 class="text-xl font-bold text-gray-900 mb-1">{{ package.name }}</h4>
+                        <p class="text-gray-600 text-sm">{{ package.short_description }}</p>
+                    </div>
+
+                    {% if package.monthly_price_mxn %}
+                    <div class="mb-4">
+                        <span class="text-3xl font-bold text-gray-900">${{ "{:,.0f}".format(package.monthly_price_mxn) }}</span>
+                        <span class="text-gray-500 font-medium">/mes</span>
+                    </div>
+                    {% elif package.setup_fee_mxn %}
+                    <div class="mb-4">
+                        <span class="text-3xl font-bold text-gray-900">${{ "{:,.0f}".format(package.setup_fee_mxn) }}</span>
+                        <span class="text-gray-500 font-medium">setup único</span>
+                    </div>
+                    {% else %}
+                    <div class="mb-4 text-gray-500">Proyecto a la medida</div>
+                    {% endif %}
+
+                    <ul class="space-y-3 mb-6">
+                        {% for feature in package.features %}
+                        <li class="flex items-start gap-2 text-sm text-gray-600">
+                            <svg class="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                            {{ feature }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+
+                    {% if wa_links.get(package.cta_context) %}
+                    <a
+                        href="{{ wa_links[package.cta_context] }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-accent-600 text-white font-medium rounded-lg hover:bg-accent-700 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2 transition-colors group-hover:bg-accent-700"
+                        data-cta-context="{{ package.cta_context }}"
+                    >
+                        {{ package.cta_label or 'Hablar por WhatsApp' }}
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.472.099-.174.05-.372-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.372-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378 9.86 9.86 0 01-1.378-5.031h-.004A9.87 9.87 0 013 12c0-5.42 4.42-9.84 9.875-9.84 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.898 6.994c0 5.42-4.42 9.875-9.875 9.875z"/>
+                        </svg>
+                    </a>
+                    {% endif %}
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Diagnóstico Section -->
+<section id="diagnostico" class="py-16 sm:py-24 lg:py-32 bg-gray-50" aria-labelledby="diagnostico-title">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-10">
+                <h2 id="diagnostico-title" class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+                    Diagnóstico Gratuito en 2 Minutos
+                </h2>
+                <p class="text-lg text-gray-600">
+                    Responde 5 preguntas y recibe por WhatsApp una recomendación personalizada
+                    de qué paquete se adapta a tu negocio.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8">
+                {% include 'partials/diagnostic_form.html' %}
+            </div>
+
+            <div class="mt-8 text-center">
+                <p class="text-sm text-gray-500">
+                    ¿Prefieres hablar directo?
+                    {% if wa_links.hero %}
+                    <a href="{{ wa_links.hero }}" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline font-medium" data-cta-context="hero">Escríbenos por WhatsApp</a>
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-16 sm:py-24 lg:py-32 bg-primary-600" aria-labelledby="cta-title">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+        <h2 id="cta-title" class="text-3xl sm:text-4xl font-bold text-white mb-4">
+            ¿Listo para ordenar tu administración?
+        </h2>
+        <p class="text-lg text-primary-100 mb-8 max-w-2xl mx-auto">
+            Agenda tu diagnóstico gratis hoy. Sin compromiso, sin spam, solo claridad para tu negocio.
+        </p>
+        {% if wa_links.hero %}
+        <a
+            href="{{ wa_links.hero }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-8 py-4 bg-white text-primary-600 font-semibold text-lg rounded-xl hover:bg-primary-50 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-primary-600 transition-all duration-200 shadow-lg"
+            data-cta-context="hero"
+        >
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.472.099-.174.05-.372-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.372-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378 9.86 9.86 0 01-1.378-5.031h-.004A9.87 9.87 0 013 12c0-5.42 4.42-9.84 9.875-9.84 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.898 6.994c0 5.42-4.42 9.875-9.875 9.875z"/>
+            </svg>
+            Empezar mi Diagnóstico Gratis
+        </a>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Nosotros Section (Brief) -->
+<section id="nosotros" class="py-16 sm:py-24 lg:py-32 bg-white" aria-labelledby="nosotros-title">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <h2 id="nosotros-title" class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+                Somos AltIQ
+            </h2>
+            <p class="text-lg text-gray-600">
+                Equipo local en la zona conurbada. Entendemos tu negocio porque somos de aquí.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <div class="text-center p-6">
+                <div class="w-16 h-16 mx-auto mb-4 bg-primary-100 rounded-xl flex items-center justify-center">
+                    <svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">Equipo Local</h3>
+                <p class="text-gray-600 text-sm">Basados en Tampico, atendemos Madero y Altamira. Conocemos las reglas fiscales locales.</p>
+            </div>
+
+            <div class="text-center p-6">
+                <div class="w-16 h-16 mx-auto mb-4 bg-green-100 rounded-xl flex items-center justify-center">
+                    <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">Cumplimiento SAT</h3>
+                <p class="text-gray-600 text-sm">Facturación CFDI 4.0 siempre actualizada. Cero multas, cero dolores de cabeza.</p>
+            </div>
+
+            <div class="text-center p-6">
+                <div class="w-16 h-16 mx-auto mb-4 bg-accent-100 rounded-xl flex items-center justify-center">
+                    <svg class="w-8 h-8 text-accent-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">Implementación Rápida</h3>
+                <p class="text-gray-600 text-sm">En producción en días, no meses. Capacitación incluida y soporte por WhatsApp.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contacto Section -->
+<section id="contacto" class="py-16 sm:py-24 lg:py-32 bg-gray-50" aria-labelledby="contacto-title">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center">
+            <h2 id="contacto-title" class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+                Hablemos de tu negocio
+            </h2>
+            <p class="text-lg text-gray-600 mb-10">
+                Elige el canal que prefieras. Respondemos en minutos en horario laboral.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                {% if wa_links.hero %}
+                <a
+                    href="{{ wa_links.hero }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group flex flex-col items-center gap-3 p-6 bg-white border border-gray-200 rounded-2xl hover:border-primary-300 hover:shadow-lg transition-all duration-300"
+                    data-cta-context="hero"
+                >
+                    <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center group-hover:bg-green-600 group-hover:text-white transition-colors">
+                        <svg class="w-7 h-7 text-green-600 group-hover:text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.472.099-.174.05-.372-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.372-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378 9.86 9.86 0 01-1.378-5.031h-.004A9.87 9.87 0 013 12c0-5.42 4.42-9.84 9.875-9.84 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.898 6.994c0 5.42-4.42 9.875-9.875 9.875z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-gray-900">WhatsApp</h3>
+                    <p class="text-sm text-gray-500">Respuesta en minutos</p>
+                </a>
+                {% endif %}
+
+                <a
+                    href="mailto:hola@altiq.mx"
+                    class="group flex flex-col items-center gap-3 p-6 bg-white border border-gray-200 rounded-2xl hover:border-primary-300 hover:shadow-lg transition-all duration-300"
+                >
+                    <div class="w-14 h-14 bg-primary-100 rounded-xl flex items-center justify-center group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                        <svg class="w-7 h-7 text-primary-600 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-gray-900">Email</h3>
+                    <p class="text-sm text-gray-500">hola@altiq.mx</p>
+                </a>
+
+                <a
+                    href="#diagnostico"
+                    class="group flex flex-col items-center gap-3 p-6 bg-white border border-gray-200 rounded-2xl hover:border-primary-300 hover:shadow-lg transition-all duration-300"
+                >
+                    <div class="w-14 h-14 bg-accent-100 rounded-xl flex items-center justify-center group-hover:bg-accent-600 group-hover:text-white transition-colors">
+                        <svg class="w-7 h-7 text-accent-600 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-gray-900">Diagnóstico Online</h3>
+                    <p class="text-sm text-gray-500">2 minutos, gratis</p>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
