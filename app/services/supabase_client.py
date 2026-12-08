@@ -10,6 +10,7 @@ from contextlib import asynccontextmanager
 from typing import Any, Dict, List, Optional
 
 from supabase import Client, create_client
+from supabase._sync.client import SupabaseException
 
 from app.config import get_settings
 
@@ -43,12 +44,54 @@ def get_supabase_client() -> Optional[Client]:
 
     settings = get_settings()
 
+    # ──────────────────────────────────────────────────────────
+    # Safe startup diagnostics (no secret leakage)
+    # ──────────────────────────────────────────────────────────
+    raw_url = settings.supabase_url
+    raw_key = settings.supabase_key
+
+    # Log diagnostics
+    key_len = len(raw_key)
+    key_prefix = raw_key[:12] if key_len >= 12 else raw_key
+    url_host = raw_url.replace("https://", "").split(".")[0] if raw_url else "unset"
+
+    logger.info(f"Supabase init: url_host={url_host}, key_len={key_len}, key_prefix={key_prefix}")
+
     try:
         _supabase_client = create_client(settings.supabase_url, settings.supabase_key)
         logger.info("Supabase client initialized successfully")
         return _supabase_client
+
+    except SupabaseException as e:
+        # Catch Supabase-specific errors (Invalid API key, etc.)
+        err_msg = str(e)
+        logger.error(f"SupabaseException during client init: {err_msg}")
+
+        # Actionable guidance for common failures
+        if "Invalid API key" in err_msg or "invalid key" in err_msg.lower():
+            logger.error(
+                "ACTION REQUIRED: 'Invalid API key' — likely causes:\n"
+                "  1. supabase-py version < 2.15.0 (run: pip install 'supabase>=2.15.0,<3.0.0')\n"
+                "  2. SUPABASE_KEY has trailing whitespace/quotes (fixed by config validator)\n"
+                "  3. Key belongs to a different Supabase project than SUPABASE_URL\n"
+                "  4. Key was rotated/revoked in Supabase dashboard\n"
+                "  5. Using anon key where service_role required (or vice versa)"
+            )
+        elif "Invalid URL" in err_msg or "invalid url" in err_msg.lower():
+            logger.error(
+                "ACTION REQUIRED: 'Invalid URL' — check SUPABASE_URL format "
+                "(must be https://<project-ref>.supabase.co)"
+            )
+
+        _supabase_client_failed = True
+        if settings.is_development:
+            logger.warning("Running in development mode without Supabase connection")
+            return None
+        raise RuntimeError(f"Supabase client initialization failed: {err_msg}") from e
+
     except Exception as e:
-        logger.error(f"Failed to initialize Supabase client: {e}")
+        # Fallback for unexpected errors
+        logger.exception(f"Unexpected error initializing Supabase client: {e}")
         _supabase_client_failed = True
         if settings.is_development:
             logger.warning("Running in development mode without Supabase connection")
@@ -293,11 +336,23 @@ async def supabase_lifespan():
     Async context manager for application lifespan.
 
     Ensures proper initialization and cleanup of Supabase client.
+    Fails fast in production with actionable error messages.
     """
     # Startup
-    get_supabase_client()
-    logger.info("Supabase client ready")
-    yield
-    # Shutdown
-    reset_supabase_client()
-    logger.info("Supabase client closed")
+    client = get_supabase_client()
+    if client is None:
+        settings = get_settings()
+        if not settings.is_development:
+            raise RuntimeError(
+                "Supabase client unavailable in production. "
+                "Check logs for 'SupabaseException' or 'Invalid API key' details."
+            )
+        logger.warning("Supabase client unavailable (development mode)")
+    else:
+        logger.info("Supabase client ready")
+    try:
+        yield
+    finally:
+        # Shutdown
+        reset_supabase_client()
+        logger.info("Supabase client closed")

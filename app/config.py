@@ -90,6 +90,15 @@ class Settings(BaseSettings):
     # ──────────────────────────────────────────────────────────────
     # Validators
     # ──────────────────────────────────────────────────────────────
+    @field_validator("supabase_url", "supabase_key", mode="before")
+    @classmethod
+    def strip_whitespace_and_quotes(cls, v: str) -> str:
+        """Strip whitespace, newlines, and surrounding quotes from Supabase credentials."""
+        if isinstance(v, str):
+            # Strip whitespace, \r, \n, then surrounding single/double quotes
+            return v.strip().strip('"').strip("'")
+        return v
+
     @field_validator("supabase_url")
     @classmethod
     def validate_supabase_url(cls, v: str) -> str:
