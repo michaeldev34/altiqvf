@@ -57,7 +57,14 @@ async def lifespan(app: FastAPI):
     - Initialize Supabase client
     - Cleanup on shutdown
     """
+    import os
     settings = get_settings()
+
+    # DEBUG: Log env vars to verify they're loaded
+    logger.info(f"DEBUG SUPABASE_URL: {os.getenv('SUPABASE_URL')}")
+    logger.info(f"DEBUG SUPABASE_KEY prefix: {os.getenv('SUPABASE_KEY', '')[:20]}")
+    logger.info(f"DEBUG APP_ENV: {os.getenv('APP_ENV')}")
+    logger.info(f"DEBUG AGENCY_WHATSAPP_NUMBER: {os.getenv('AGENCY_WHATSAPP_NUMBER')}")
 
     # Startup
     logger.info(f"Starting AltIQ API in {settings.app_env} mode")
